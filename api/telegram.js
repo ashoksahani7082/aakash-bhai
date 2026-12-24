@@ -98,27 +98,22 @@ export default async function handler(req, res) {
         console.error("Telegram join request Redis save failed:", saveError.message);
       }
 
-      // Match the Kundan flow: send Subscribe only when this join request
-      // can be linked to a landing-page click via the saved attribution record.
-      if (attribution?.click_id) {
-        const eventId = `subscriber_${attribution.click_id}`;
-        try {
-          const metaResult = await sendMetaSubscribe(attribution, request.date || Math.floor(Date.now() / 1000), eventId, request.from?.id);
-          console.log("Meta CAPI Subscribe sent", {
-            event_id: eventId,
-            click_id: attribution.click_id,
-            events_received: metaResult.events_received ?? null,
-            matched_by_click_id: true
-          });
-        } catch (metaError) {
-          console.error("Meta CAPI Subscribe failed:", metaError.message);
-        }
-      } else {
-        console.log("Meta CAPI Subscribe skipped: no click attribution found", {
-          chat_id: request.chat?.id || null,
-          user_id: request.from?.id || null,
-          invite_link_present: Boolean(inviteLink)
+      // Fire Subscribe for every Telegram channel join request, even when
+      // the request did not arrive through a tracked landing-page invite link.
+      const eventTime = request.date || Math.floor(Date.now() / 1000);
+      const eventId = attribution?.click_id
+        ? `subscriber_${attribution.click_id}`
+        : `telegram_join_request_${request.chat?.id || "unknown"}_${request.from?.id || "unknown"}_${eventTime}`;
+      try {
+        const metaResult = await sendMetaSubscribe(attribution, eventTime, eventId, request.from?.id);
+        console.log("Meta CAPI Subscribe sent", {
+          event_id: eventId,
+          click_id: attribution?.click_id || null,
+          events_received: metaResult.events_received ?? null,
+          matched_by_click_id: Boolean(attribution?.click_id)
         });
+      } catch (metaError) {
+        console.error("Meta CAPI Subscribe failed:", metaError.message);
       }
 
       console.log("Telegram join request saved", {

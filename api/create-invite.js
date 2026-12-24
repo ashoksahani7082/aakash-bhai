@@ -32,9 +32,9 @@ export default async function handler(req, res) {
 
     const clickId = crypto.randomUUID().replaceAll("-", "");
     const linkName = `aakashopinion_${clickId.slice(0, 24)}`;
-    const allowedPixels = ["1827272194993311"];
+    const allowedPixels = ["1175372348405287"];
     const requestedPixel = clean(body.pixel_id, 30);
-    const selectedPixel = allowedPixels.includes(requestedPixel) ? requestedPixel : "1827272194993311";
+    const selectedPixel = allowedPixels.includes(requestedPixel) ? requestedPixel : "1175372348405287";
     const attribution = {
       click_id: clickId,
       pixel_id: selectedPixel,

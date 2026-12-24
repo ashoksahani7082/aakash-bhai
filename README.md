@@ -10,7 +10,7 @@ Configure these in the Aakash Ki Opinion Vercel project (Production, and Preview
 - `TELEGRAM_CHAT_ID` — destination Telegram channel/group ID for Aakash Ki Opinion. The bot must be an administrator and have permission to create invite links and manage join requests.
 - `KV_REST_API_URL` — Redis REST endpoint.
 - `KV_REST_API_TOKEN` — Redis REST token. Use a database dedicated to this project, or unique keys.
-- `META_PIXEL_ID` — `1827272194993311`.
+- `META_PIXEL_ID` — `1175372348405287`.
 - `META_CAPI_ACCESS_TOKEN` — access token for this same Meta Pixel.
 - `WEBHOOK_SETUP_SECRET` — a long random secret used to protect webhook setup.
 - Optional: `APP_BASE_URL` — deployed site base URL, e.g. `https://your-domain.vercel.app`. If omitted, webhook setup uses the incoming host.
